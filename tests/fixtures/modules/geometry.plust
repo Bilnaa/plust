@@ -1,0 +1,2 @@
+import "utils";
+fun area(w, h) { return utils.double(w) * h; }

@@ -1,0 +1,19 @@
+import "lib/utils";
+
+game Imports {
+    setup {
+        Game.players([Player("Alice", "A")]);
+        print(utils.double(21));
+    }
+
+    input {
+        return 1;
+    }
+
+    play(move) {
+    }
+
+    end(move) {
+        Game.win(Game.current);
+    }
+}

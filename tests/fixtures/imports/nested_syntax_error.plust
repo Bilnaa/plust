@@ -1,0 +1,18 @@
+import "lib/relay";
+
+game NestedSyntaxError {
+    setup {
+        Game.players([Player("Alice", "A")]);
+    }
+
+    input {
+        return 1;
+    }
+
+    play(move) {
+    }
+
+    end(move) {
+        Game.win(Game.current);
+    }
+}

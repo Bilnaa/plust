@@ -1,0 +1,205 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Plust",
+  "scopeName": "source.plust",
+  "fileTypes": [
+    "plust"
+  ],
+  "patterns": [
+    {
+      "include": "#comment"
+    },
+    {
+      "include": "#string"
+    },
+    {
+      "include": "#game"
+    },
+    {
+      "include": "#phase"
+    },
+    {
+      "include": "#function-decl"
+    },
+    {
+      "include": "#keyword"
+    },
+    {
+      "include": "#constant"
+    },
+    {
+      "include": "#number"
+    },
+    {
+      "include": "#builtin"
+    },
+    {
+      "include": "#call"
+    },
+    {
+      "include": "#operator"
+    },
+    {
+      "include": "#punctuation"
+    }
+  ],
+  "repository": {
+    "comment": {
+      "name": "comment.line.double-slash.plust",
+      "match": "//.*$"
+    },
+    "string": {
+      "name": "string.quoted.double.plust",
+      "begin": "\"",
+      "end": "\"",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.begin.plust"
+        }
+      },
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.definition.string.end.plust"
+        }
+      }
+    },
+    "game": {
+      "match": "\\b(game)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+      "captures": {
+        "1": {
+          "name": "keyword.other.game.plust"
+        },
+        "2": {
+          "name": "entity.name.type.game.plust"
+        }
+      }
+    },
+    "phase": {
+      "match": "\\b(setup|input|rules|play|end)\\b(?=\\s*[({])",
+      "name": "keyword.other.phase.plust"
+    },
+    "function-decl": {
+      "match": "\\b(fun)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+      "captures": {
+        "1": {
+          "name": "storage.type.function.plust"
+        },
+        "2": {
+          "name": "entity.name.function.plust"
+        }
+      }
+    },
+    "keyword": {
+      "patterns": [
+        {
+          "name": "keyword.control.plust",
+          "match": "\\b(if|else|while|for|in|return|match|case)\\b"
+        },
+        {
+          "name": "keyword.control.import.plust",
+          "match": "\\bimport\\b"
+        },
+        {
+          "name": "keyword.operator.logical.plust",
+          "match": "\\b(and|or|not)\\b"
+        },
+        {
+          "name": "storage.type.plust",
+          "match": "\\b(var|fun)\\b"
+        },
+        {
+          "name": "keyword.other.plust",
+          "match": "\\b(game|setup|input|rules|play|end)\\b"
+        },
+        {
+          "name": "variable.language.wildcard.plust",
+          "match": "\\b_\\b"
+        }
+      ]
+    },
+    "constant": {
+      "patterns": [
+        {
+          "name": "constant.language.boolean.plust",
+          "match": "\\b(true|false)\\b"
+        },
+        {
+          "name": "constant.language.null.plust",
+          "match": "\\bnull\\b"
+        }
+      ]
+    },
+    "number": {
+      "patterns": [
+        {
+          "name": "constant.numeric.float.plust",
+          "match": "\\b\\d+\\.\\d+\\b"
+        },
+        {
+          "name": "constant.numeric.integer.plust",
+          "match": "\\b\\d+\\b"
+        }
+      ]
+    },
+    "builtin": {
+      "patterns": [
+        {
+          "name": "support.class.plust",
+          "match": "\\b(Game|Player|Board)\\b"
+        },
+        {
+          "name": "support.function.builtin.plust",
+          "match": "\\b(print|roll)\\b(?=\\s*\\()"
+        }
+      ]
+    },
+    "call": {
+      "match": "\\b([A-Za-z_][A-Za-z0-9_]*)\\s*(?=\\()",
+      "captures": {
+        "1": {
+          "name": "entity.name.function.call.plust"
+        }
+      }
+    },
+    "operator": {
+      "patterns": [
+        {
+          "name": "keyword.operator.arrow.plust",
+          "match": "=>"
+        },
+        {
+          "name": "keyword.operator.comparison.plust",
+          "match": "==|!=|<=|>=|<|>"
+        },
+        {
+          "name": "keyword.operator.assignment.plust",
+          "match": "="
+        },
+        {
+          "name": "keyword.operator.pipe.plust",
+          "match": "\\|"
+        },
+        {
+          "name": "keyword.operator.arithmetic.plust",
+          "match": "[-+*/%]"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.terminator.statement.plust",
+          "match": ";"
+        },
+        {
+          "name": "punctuation.separator.comma.plust",
+          "match": ","
+        },
+        {
+          "name": "punctuation.accessor.plust",
+          "match": "\\."
+        }
+      ]
+    }
+  }
+}

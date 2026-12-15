@@ -1,0 +1,111 @@
+// Morpion jouable.
+// Lancer : plust examples/morpion.plust
+//
+game Morpion {
+  setup {
+    Game.players([Player("Croix", "X"), Player("Rond", "O")]);
+    var board = Board(3, 3);
+  }
+
+  input {
+    board.show();
+    return Game.current.input_cell();
+  }
+
+  rules(cell) {
+    if (not board.inside(cell.row, cell.col)) {
+      Game.error("Case hors du plateau");
+    }
+    match (board.get(cell.row, cell.col)) {
+      case null => null
+      case _    => Game.error("Case déjà prise")
+    };
+  }
+
+  play(cell) {
+    board.set(cell.row, cell.col, Game.current);
+  }
+
+  // Le plateau est réaffiché juste avant la fin : sinon le coup gagnant (ou la position de nul)
+  // n'est jamais visible, la partie s'arrêtant dès la sortie de `play`.
+  end(cell) {
+    if (board.aligned(cell, 3)) {
+      board.show();
+      Game.win(Game.current);
+    }
+    if (is_dead(board, 3)) {
+      board.show();
+      Game.draw();
+    }
+  }
+}
+
+// Une fenêtre de n cases (à partir de row/col, direction dr/dc) est-elle encore
+// complétable avec un seul symbole ? Une fenêtre qui sort du plateau n'existe pas.
+fun fenetre_gagnable(board, row, col, dr, dc, n) {
+  var premier = null;
+  var i = 0;
+  while (i < n) {
+    var r = row + i * dr;
+    var c = col + i * dc;
+    if (not board.inside(r, c)) {
+      return false;
+    }
+    var v = board.get(r, c);
+    if (v != null) {
+      if (premier == null) {
+        premier = v;
+      }
+      if (v != premier) {
+        return false;
+      }
+    }
+    i = i + 1;
+  }
+  return true;
+}
+
+// Position morte : plus aucune ligne/colonne/diagonale de n cases ne peut être
+// gagnée par un seul symbole → le nul est inévitable avant même un plateau plein.
+fun is_dead(board, n) {
+  var row = 0;
+  while (row < board.height) {
+    var col = 0;
+    while (col + n <= board.width) {
+      if (fenetre_gagnable(board, row, col, 0, 1, n)) {
+        return false;
+      }
+      col = col + 1;
+    }
+    row = row + 1;
+  }
+
+  var col = 0;
+  while (col < board.width) {
+    row = 0;
+    while (row + n <= board.height) {
+      if (fenetre_gagnable(board, row, col, 1, 0, n)) {
+        return false;
+      }
+      row = row + 1;
+    }
+    col = col + 1;
+  }
+
+  row = 0;
+  while (row < board.height) {
+    col = 0;
+    while (col < board.width) {
+      if (fenetre_gagnable(board, row, col, 1, 1, n)) {
+        return false;
+      }
+      if (fenetre_gagnable(board, row, col, 1, -1, n)) {
+        return false;
+      }
+      col = col + 1;
+    }
+    row = row + 1;
+  }
+
+  return true;
+}

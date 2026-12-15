@@ -1,0 +1,40 @@
+game JeuOie {
+  setup {
+    var players = [Player("Rouge", "R"), Player("Bleu", "B"), Player("Vert", "V")];
+    Game.players(players);
+    for (p in players) {
+      p.pos = 0;
+    }
+  }
+
+  input {
+    Game.current.wait("Entrée pour lancer le dé");
+    return roll(6);
+  }
+
+  play(de) {
+    Game.current.pos = effet(Game.current.pos + de, de);
+    if (Game.current.pos == 19) {
+      Game.current.skip(1);
+    }
+    print(Game.current.name + " avance en ");
+    print(Game.current.pos);
+  }
+
+  end {
+    if (Game.current.pos == 63) {
+      Game.win(Game.current);
+    }
+  }
+}
+
+fun effet(pos, de) {
+  return match (pos) {
+    case c if c > 63                => effet(63 - (c - 63), de)
+    case 9 | 18 | 27 | 36 | 45 | 54 => effet(pos + de, de)
+    case 6                          => 12
+    case 42                         => 30
+    case 58                         => 0
+    case _                          => pos
+  };
+}

@@ -1,0 +1,3 @@
+import "../main";
+
+fun f() { return 1; }

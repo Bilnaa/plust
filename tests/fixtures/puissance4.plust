@@ -1,0 +1,41 @@
+game Puissance4 {
+  setup {
+    Game.players([Player("Rouge", "R"), Player("Jaune", "J")]);
+    var board = Board(6, 7);
+  }
+
+  input {
+    board.show();
+    return Game.current.input_number();
+  }
+
+  rules(col) {
+    if (col < 0 or col >= board.width) {
+      Game.error("Colonne inexistante");
+    }
+    if (board.is_column_full(col)) {
+      Game.error("Colonne pleine");
+    }
+  }
+
+  play(col) {
+    drop(col, Game.current);
+  }
+
+  end(col) {
+    if (board.aligned(board.top(col), 4)) {
+      Game.win(Game.current);
+    }
+    if (board.is_full()) {
+      Game.draw();
+    }
+  }
+}
+
+fun drop(col, player) {
+  var row = board.height - 1;
+  while (board.get(row, col) != null) {
+    row = row - 1;
+  }
+  board.set(row, col, player);
+}

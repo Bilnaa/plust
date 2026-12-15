@@ -1,0 +1,34 @@
+game Morpion {
+  setup {
+    Game.players([Player("Croix", "X"), Player("Rond", "O")]);
+    var board = Board(3, 3);
+  }
+
+  input {
+    board.show();
+    return Game.current.input_cell();
+  }
+
+  rules(cell) {
+    if (not board.inside(cell.row, cell.col)) {
+      Game.error("Case hors du plateau");
+    }
+    match (board.get(cell.row, cell.col)) {
+      case null => null
+      case _    => Game.error("Case déjà prise")
+    };
+  }
+
+  play(cell) {
+    board.set(cell.row, cell.col, Game.current);
+  }
+
+  end(cell) {
+    if (board.aligned(cell, 3)) {
+      Game.win(Game.current);
+    }
+    if (board.is_full()) {
+      Game.draw();
+    }
+  }
+}

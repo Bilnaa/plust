@@ -1,0 +1,121 @@
+{
+  "name": "plust",
+  "displayName": "Plust",
+  "description": "Coloration syntaxique et exécution des fichiers Plust (.plust).",
+  "version": "0.1.0",
+  "publisher": "bilnaa",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "languages": [
+      {
+        "id": "plust",
+        "aliases": [
+          "Plust",
+          "plust"
+        ],
+        "extensions": [
+          ".plust"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./images/file-icon-light.png",
+          "dark": "./images/file-icon-dark.png"
+        }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "plust",
+        "scopeName": "source.plust",
+        "path": "./syntaxes/plust.tmLanguage.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "plust.run",
+        "title": "Run File",
+        "icon": "$(play)",
+        "category": "Plust"
+      }
+    ],
+    "menus": {
+      "editor/title/run": [
+        {
+          "command": "plust.run",
+          "when": "resourceLangId == plust",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "plust.run",
+          "when": "editorLangId == plust"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "plust.run",
+        "key": "f5",
+        "when": "editorLangId == plust && !inDebugMode"
+      }
+    ],
+    "configuration": {
+      "title": "Plust",
+      "properties": {
+        "plust.executablePath": {
+          "type": "string",
+          "default": "",
+          "description": "Chemin du binaire plust. Vide : `plust` du PATH, sinon `cargo run -q` si le fichier est dans le dépôt Plust.",
+          "scope": "machine-overridable"
+        },
+        "plust.parser": {
+          "type": "string",
+          "enum": [
+            "custom",
+            "generated"
+          ],
+          "default": "custom",
+          "description": "Parser utilisé pour l'exécution (--parser)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile",
+    "pretest": "npm run compile",
+    "test": "node test/grammar.test.js && node test/check.test.js",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/vscode": "^1.75.0",
+    "@vscode/vsce": "^3.9.2",
+    "typescript": "^5.9.3",
+    "vscode-oniguruma": "^2.0.1",
+    "vscode-textmate": "^9.2.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Bilnaa/plust"
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "restrictedConfigurations": [
+        "plust.executablePath"
+      ]
+    }
+  }
+}

@@ -1,0 +1,2 @@
+fun double(x) { return x * 2; }
+fun add(a, b) { return a + b; }

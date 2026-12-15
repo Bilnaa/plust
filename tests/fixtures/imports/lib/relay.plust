@@ -1,0 +1,3 @@
+import "broken";
+
+fun relay() { return broken.f(); }

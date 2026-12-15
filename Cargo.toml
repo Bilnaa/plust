@@ -1,0 +1,13 @@
+[package]
+name = "plust"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Runtime du parser ANTLR. Dépendance normale (pas dev) : le CLI l'utilise pour
+# `--parser=generated`, conservé comme oracle et pour déboguer (#13).
+antlr4rust = "0.6.0"
+
+# Éditeur de ligne du REPL (#20) : historique, complétion et coloration. Le cœur du REPL
+# (entrée incomplète, évaluation) ne dépend pas de cette crate et se teste sans terminal.
+rustyline = "19"
